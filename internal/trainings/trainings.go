@@ -20,6 +20,7 @@ type Training struct {
 
 func (t *Training) Parse(datastring string) (err error) {
 	parts := strings.Split(datastring, ",")
+	// Должны получить шаги, вид тренировки и время
 	if len(parts) != 3 {
 		return errors.New("неверный формат данных тренировки")
 	}

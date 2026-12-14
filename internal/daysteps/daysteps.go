@@ -20,6 +20,7 @@ type DaySteps struct {
 }
 
 func (ds *DaySteps) Parse(datastring string) (err error) {
+	// Ожидается, что получим два значения, поэтому делаем обязательные проверки
 	parts := strings.Split(datastring, ",")
 	if len(parts) != 2 {
 		return errors.New("неверный формат данных прогулки")
@@ -34,7 +35,6 @@ func (ds *DaySteps) Parse(datastring string) (err error) {
 	}
 
 	duration, err := time.ParseDuration(parts[1])
-	//fmt.Printf(duration)
 	if err != nil {
 		return err
 	}
